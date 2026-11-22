@@ -317,11 +317,11 @@ export default {
       kind: "Game jam",
       organizer: "Unity",
       date: "2026-11",
-      format: "Online · 7 days · 901 entries",
-      achievement: null, // community voting ends 21 Nov 2026, results 10 Dec 2026
+      format: "Online · 7 days",
+      achievement: null, // mid-table result, so no badge; add one only for a special prize (announced 10 Dec 2026)
       theme: "Lucky Number: “a number that a person believes brings them good fortune”.",
       project: "Lucky Dice, a top-down casino survival game. Your weapon is a die: the roll multiplies your damage, rolling the Lucky Number powers up your shots, and three in a row hits the jackpot. Built in Unity 6 with an AI coding assistant writing the C#; the idea, rules, balance and playtesting are mine.",
-      result: "Submitted. Voting runs until 21 Nov 2026, results on 10 Dec 2026.",
+      result: "#484 of 894 ranked entries overall. Best category: Fun Factor (#409).",
       stack: ["Unity 6", "C#"],
       link: "https://itch.io/jam/official-unity-game-jam-2026",
       entry: "https://hyperiso.itch.io/lucky-dice",

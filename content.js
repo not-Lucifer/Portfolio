@@ -296,6 +296,19 @@ export default {
     { group: "Networking", items: ["Network protocols", "Cisco Packet Tracer"] },
     { group: "Tools", items: ["Git / GitHub", "VS Code", "Unity Editor", "Claude / Claude Code"] },
   ],
+  // Experience card under the skill cards in the toolbox slide. Describe it exactly as it was: this was a
+  // NASSCOM FutureSkills Prime internship arranged through ABES, not a job at HCLTech.
+  experience: [
+    {
+      role: "Intern",
+      org: "HCLTech × NASSCOM FutureSkills Prime",
+      dates: "Sep – Nov 2026",
+      where: "on campus at ABES + HCL CareerShaper self-paced course",
+      what: "Built an academic question-answering system using RAG. An HCLTech mentor reviewed the project.",
+      project: "#rag-qa",
+      certificate: "/certificates/hcltech-nasscom-internship-rag.pdf",
+    },
+  ],
   // Listed on /certificates/ (each opens its PDF from site/certificates/). The main page shows only a small folder.
   certifications: [
     { name: "Internship: Academic Question Answering System Using RAG", issuer: "HCLTech × NASSCOM", date: "2026-11-22", note: "2 Sep – 30 Nov 2026, FutureSkills Prime, via ABES", file: "hcltech-nasscom-internship-rag.pdf" },

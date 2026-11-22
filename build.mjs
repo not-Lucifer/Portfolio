@@ -443,6 +443,20 @@ function toolboxSlide() {
     </div>`
       )
       .join("")}
+    ${(C.experience || []).length ? `<div class="exp" data-rv-pop>
+      ${art.tape("tape-beige exp-tape")}
+      <p class="exp-k hand">experience</p>
+      <ul>${C.experience
+        .map(
+          (x) => `<li>
+        <p class="exp-role"><b>${esc(x.role)}</b> · ${esc(x.org)} <span class="exp-dates">${esc(x.dates)}</span></p>
+        <p class="exp-where">${esc(x.where)}</p>
+        <p class="exp-what">${esc(x.what)}</p>
+        <p class="exp-links">${x.project ? `<a class="u-link" href="${esc(safeUrl(x.project))}">THE PROJECT <span aria-hidden="true">↑</span></a>` : ""}${x.certificate ? ext(x.certificate, `CERTIFICATE <span aria-hidden="true">↗</span>`, "u-link") : ""}</p>
+      </li>`
+        )
+        .join("")}</ul>
+    </div>` : ""}
   </div>
   <a class="folder" href="/certificates/" data-rv-pop>
     <span class="folder-tab">certificates</span>

@@ -495,6 +495,14 @@ kbd { display: inline-grid; place-items: center; min-width: 2.3em; height: 2.3em
 .index-card ul { display: grid; line-height: 1.75em; }
 .ic-foot { margin-top: .6em; }
 .ic-foot .u-link { font-size: 1.35em; letter-spacing: 0; color: var(--blue); }
+.exp { grid-column: 1 / -1; position: relative; padding: 1.1em 1.3em 1em; background: var(--paper-hi); box-shadow: var(--shadow-paper); rotate: -.4deg; font-size: var(--fs-small); }
+.exp-tape { left: 46%; width: 14%; }
+.exp-k { font-size: clamp(22px, 3.2vh, 34px); color: var(--red-ink); line-height: 1; margin-bottom: .3em; }
+.exp-role { font-size: 1.1em; }
+.exp-dates { margin-left: .6em; color: var(--ink-2); letter-spacing: .08em; }
+.exp-where { color: var(--ink-2); }
+.exp-what { margin-top: .35em; }
+.exp-links { display: flex; flex-wrap: wrap; gap: .6em 1.8em; margin-top: .5em; font-weight: 700; letter-spacing: .14em; }
 .after { grid-column: 1; position: relative; padding: 1.4em 1.2em 1.1em; background: var(--paper-hi); box-shadow: var(--shadow-paper); rotate: -1deg; align-self: start; }
 .after-tape { left: 8%; width: 30%; }
 .after-k { font-size: clamp(24px, 3.6vh, 38px); color: var(--red-ink); }

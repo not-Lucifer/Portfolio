@@ -99,6 +99,8 @@ export default {
       summary:
         "Ask questions about your own study PDFs. Every answer cites the file and page, and questions your notes can't answer are refused before the LLM is ever called.",
       category: "AI / RETRIEVAL-AUGMENTED GENERATION",
+      // Shown under the stack, linking to the internship certificate on /certificates/.
+      context: { text: "my HCLTech × NASSCOM internship project, 2026", href: "/certificates/hcltech-nasscom-internship-rag.pdf" },
       stack: ["Python", "FastAPI", "LangChain", "ChromaDB", "Streamlit"],
       badge: "AI-assisted",
       statement: ["SEARCHING NOTES IS SLOW.", "ASKING THEM IS FASTER."],
@@ -296,6 +298,7 @@ export default {
   ],
   // Listed on /certificates/ (each opens its PDF from site/certificates/). The main page shows only a small folder.
   certifications: [
+    { name: "Internship: Academic Question Answering System Using RAG", issuer: "HCLTech × NASSCOM", date: "2026-11-22", note: "2 Sep – 30 Nov 2026, FutureSkills Prime, via ABES", file: "hcltech-nasscom-internship-rag.pdf" },
     { name: "Exploratory Data Analysis (Assessment)", issuer: "NASSCOM FutureSkills Prime", date: "2026-10-29", note: "Gold · 92%, IT-ITeS Sector Skills Council", file: "nasscom-eda-assessment-gold.pdf" },
     { name: "3D Stealth Game: Haunted House", issuer: "Unity Learn", date: "2026-10-18", length: "4h course", file: "unity-3d-stealth-game-haunted-house.pdf", course: "https://learn.unity.com/course/3d-stealth-game-haunted-house" },
     { name: "Exploratory Data Analysis", issuer: "NASSCOM FutureSkills Prime", date: "2026-10-16", note: "IT-ITeS Sector Skills Council", file: "nasscom-exploratory-data-analysis.pdf" },

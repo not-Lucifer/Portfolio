@@ -140,6 +140,7 @@ function projectText(p, i) {
     <p class="pj-summary" data-rv>${esc(p.summary)}</p>
     <p class="pj-cat" data-rv>${esc(p.category)}</p>
     <p class="pj-stack" data-rv>${p.stack.map(esc).join(" · ")}</p>
+    ${p.context ? `<p class="pj-context" data-rv>${ext(p.context.href, `${esc(p.context.text)} <span aria-hidden="true">↗</span>`, "u-link")}</p>` : ""}
     ${p.badge === "AI-assisted" ? `<p class="pj-badge ${badgeClass(p.badge)}" data-rv>${esc(p.badge)}</p>` : ""}
   </div>`;
 }
@@ -614,7 +615,7 @@ const certPage = `<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Certificates · Aman Singh</title>
-<meta name="description" content="Courses Aman Singh has completed: Unity Learn, Cisco Networking Academy and NASSCOM FutureSkills Prime. Each links to the original certificate.">
+<meta name="description" content="Courses and internships Aman Singh has completed: HCLTech × NASSCOM, Unity Learn, Cisco Networking Academy and NASSCOM FutureSkills Prime. Each links to the original certificate.">
 <link rel="canonical" href="${esc(S.url)}/certificates/">
 <meta name="theme-color" content="#EDE6D8">
 ${ICONS}
@@ -629,7 +630,7 @@ ${art.defs()}
 <main class="cp-main">
   <h1 class="cp-title">CERTIFICATES</h1>
   <div class="cp-sub">
-    <p class="cp-intro">Courses I've finished, newest first. Each one opens the original certificate as a PDF.</p>
+    <p class="cp-intro">Courses and internships I've finished, newest first. Each one opens the original certificate as a PDF.</p>
     <p class="cp-aside hand">the projects are the proof.<br>these are the receipts.</p>
   </div>
   <ol class="stubs">

@@ -220,6 +220,31 @@ export default {
       },
       screenshot: "img/lucky-dice.webp", // a screenshot from the itch.io page (intro cutscene)
     },
+    {
+      id: "sprite-flight",
+      accent: "blue",
+      title: ["SPRITE", "FLIGHT"],
+      tagline: "dodge the rocks.",
+      summary:
+        "A 2D space dodger. Aim with the mouse, hold to thrust, and stay clear of the drifting, spinning asteroids. The score climbs every second you survive, and your best run is saved as a high score.",
+      category: "2D ARCADE GAME / UNITY 6",
+      stack: ["Unity 6", "C#", "Rigidbody 2D", "UI Toolkit", "Input System"],
+      badge: "From Unity Learn's course",
+      additions: "my first 2D game: Unity Learn's Sprite Flight course, start to finish",
+      controls: [
+        { keys: ["MOUSE"], does: "aim" },
+        { keys: ["CLICK"], does: "hold to thrust" },
+      ],
+      statement: ["SPACE IS EMPTY.", "EXCEPT FOR THE ROCKS."],
+      repo: "https://github.com/not-Lucifer/Sprite-Flight",
+      play: {
+        // Unity Play's game frame, like Haunted House.
+        embed: "https://play-prod.struckd.com/api/v1/games/game/994415c0-fad5-49fc-b020-98a4d5e00708/build/latest/frame",
+        page: "https://play.unity.com/en/games/994415c0-fad5-49fc-b020-98a4d5e00708/sprite-flight",
+        aspect: "16 / 9",
+      },
+      screenshot: "img/sprite-flight.webp", // Unity Play's thumbnail
+    },
   ],
 
   firstProject: {
@@ -311,6 +336,7 @@ export default {
   ],
   // Listed on /certificates/ (each opens its PDF from site/certificates/). The main page shows only a small folder.
   certifications: [
+    { name: "2D Beginner Game: Sprite Flight", issuer: "Unity Learn", date: "2026-11-26", length: "4h 30m course", file: "unity-2d-sprite-flight.pdf", course: "https://learn.unity.com/course/2d-beginner-game-sprite-flight" },
     { name: "Internship: Academic Question Answering System Using RAG", issuer: "HCLTech × NASSCOM", date: "2026-11-22", note: "2 Sep – 30 Nov 2026, FutureSkills Prime, via ABES", file: "hcltech-nasscom-internship-rag.pdf" },
     { name: "Exploratory Data Analysis (Assessment)", issuer: "NASSCOM FutureSkills Prime", date: "2026-10-29", note: "Gold · 92%, IT-ITeS Sector Skills Council", file: "nasscom-eda-assessment-gold.pdf" },
     { name: "3D Stealth Game: Haunted House", issuer: "Unity Learn", date: "2026-10-18", length: "4h course", file: "unity-3d-stealth-game-haunted-house.pdf", course: "https://learn.unity.com/course/3d-stealth-game-haunted-house" },

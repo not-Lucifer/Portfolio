@@ -263,6 +263,7 @@ function projectSlide(p, i) {
     "haunted-house": (x) => visualGame(x, art.hauntedScene),
     "kitchen-chaos": (x) => visualGame(x, art.kitchenScene),
     "lucky-dice": (x) => visualGame(x, art.kitchenScene), // always has a screenshot; the scene is only a fallback
+    "sprite-flight": (x) => visualGame(x, art.kitchenScene), // same: screenshot first
   }[p.id](p);
   const isGame = Boolean(p.play);
   const cta = isGame

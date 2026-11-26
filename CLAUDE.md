@@ -58,5 +58,5 @@ Read the README for how things work. This file is what to avoid breaking.
 - Don't add large files (videos, big GIFs, game builds) to `site/`. The old 4.7 MB hackathon GIF was left out for this reason. Unity games are embedded from Unity Play, not self-hosted.
 
 ## Games
-- Haunted House and Kitchen Chaos are embedded from Unity Play via `play.embed` (the `play-prod.struckd.com` frame) in `content.js`. `frame-src` in the CSP allows only that host, itch.io and `'self'`. The games load only after Play is pressed. Phones get a "best played on desktop" note.
+- Haunted House, Kitchen Chaos and Sprite Flight are embedded from Unity Play via `play.embed` (the `play-prod.struckd.com` frame) in `content.js`. Lucky Dice uses itch.io's official embed (`itch.io/embed-upload/<upload id>`). `frame-src` in the CSP allows only that host, itch.io and `'self'`. The games load only after Play is pressed. Phones get a "best played on desktop" note.
 - `import-game.mjs` and `games/` are for self-hosting only. The builds are too big for git.

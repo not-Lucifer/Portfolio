@@ -109,22 +109,23 @@ export default {
       live: "https://rag-based-question-answering-system-fvmr.onrender.com",
       liveNote: "free server: the first load can take a minute",
       cta: { label: "TRY THE LIVE DEMO", href: "https://rag-based-question-answering-system-fvmr.onrender.com" },
-      // Replayed from a real session (docs/screenshots in the repo), trimmed for length.
+      // Replayed from a real session on the live demo (26 Nov 2026), trimmed for length.
       chat: {
-        question: "difference between biodata a cv and resume",
+        question: "What is 3NF?",
         answer: [
-          "A biodata is a shortened form of biographical data and is now an obsolete term ",
+          "A relation is in Third Normal Form (3NF) if it is already in Second Normal Form ",
           { cite: 1 },
-          ". A CV is more detailed about academic credentials and is used for research positions ",
           { cite: 2 },
-          ". A resume covers skills and experience for most job openings.",
+          " and no non-prime attribute is transitively dependent on a candidate key ",
+          { cite: 2 },
+          ".",
         ],
-        source: { file: "Unit 2 communication skills for Career building.pdf", page: "p.1" },
-        status: "llama3.2:3b via Ollama · retrieval: mmr",
+        source: { file: "DBMS_Notes.pdf", page: "2", relevance: "0.79", n: 2 },
+        status: "LLM: gemini-3.1-flash-lite · retrieval: mmr",
       },
       pipeline: ["UPLOAD", "CHUNK", "EMBED", "RETRIEVE", "ANSWER"],
-      details: "Similarity, MMR or hybrid (BM25 + vector) retrieval, an optional cross-encoder reranker, OpenAI or local LLaMA. Evaluated with Hit@k, MRR and LLM-judged faithfulness.",
-      screenshot: "img/rag/cited-answer.webp", // from the repo's docs/screenshots
+      details: "Similarity, MMR or hybrid (BM25 + vector) retrieval, an optional cross-encoder reranker, Gemini, OpenAI or local LLaMA. Evaluated with Hit@k, MRR and LLM-judged faithfulness.",
+      screenshot: "img/rag/cited-answer.webp", // the live demo answering "What is 3NF?" (new UI)
     },
     {
       id: "fitvision",
@@ -136,12 +137,15 @@ export default {
       category: "TEAM PROJECT / COMPUTER VISION",
       stack: ["Python", "MediaPipe", "Streamlit", "Groq", "Text-to-speech"],
       badge: "Team project",
-      myPart: ["my part: redesigned the UI", "(with Claude Code) + co-wrote", "the research paper"],
+      myPart: ["my part: worked on", "the UI + the documentation"],
       exercises: ["SQUAT", "PUSH-UP", "LUNGES", "BICEPS CURL", "SHOULDER PRESS"],
       statement: ["COUNTING REPS IS BORING.", "THE WEBCAM DOESN'T MIND."],
       repo: "https://github.com/not-Lucifer/FitVision-Mini-Project",
-      cta: { label: "VIEW ON GITHUB", href: "https://github.com/not-Lucifer/FitVision-Mini-Project" },
-      screenshot: null, // PLACEHOLDER: "img/fitvision.webp"
+      // Deployed on Streamlit Community Cloud, which sleeps idle apps; it also needs camera access.
+      live: "https://gymcoach8.streamlit.app/",
+      liveNote: "free server: may take a minute to wake · needs a webcam",
+      cta: { label: "TRY THE LIVE APP", href: "https://gymcoach8.streamlit.app/" },
+      screenshot: "img/fitvision.webp", // the live app's workout screen (signed in as a preview user)
     },
     {
       id: "haunted-house",
@@ -229,8 +233,8 @@ export default {
         "A 2D space dodger. Aim with the mouse, hold to thrust, and stay clear of the drifting, spinning asteroids. The score climbs every second you survive, and your best run is saved as a high score.",
       category: "2D ARCADE GAME / UNITY 6",
       stack: ["Unity 6", "C#", "Rigidbody 2D", "UI Toolkit", "Input System"],
-      badge: "From Unity Learn's course",
-      additions: "my first 2D game: Unity Learn's Sprite Flight course, start to finish",
+      badge: "Tutorial + my additions",
+      additions: "my first 2D game. added: a high score that's saved between runs",
       controls: [
         { keys: ["MOUSE"], does: "aim" },
         { keys: ["CLICK"], does: "hold to thrust" },

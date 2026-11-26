@@ -3,6 +3,7 @@ import { cp, mkdir, rm, writeFile, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import content from "./content.js";
 import * as art from "./src/art.mjs";
+import { iconPaths, skillIcon } from "./src/icons.mjs";
 import { cpFingerprint } from "./src/cp-fingerprint.mjs";
 
 const C = content;
@@ -40,7 +41,7 @@ const rich = (parts) =>
       if (typeof p === "string") return esc(p);
       if (p.blue) return `<span class="ink-blue">${esc(p.blue)}</span>`;
       if (p.circle) return `<span class="circled">${esc(p.circle)}${art.ellipse("circled-mark")}</span>`;
-      if (p.cite) return `&#8288;<sup class="cite">[${p.cite}]</sup>&#8288;`;
+      if (p.cite) return `&#8288;<sup class="cite">${p.cite}</sup>&#8288;`;
       return "";
     })
     .join("");
@@ -191,7 +192,7 @@ function visualRag(p) {
   <div class="pj-visual vis-rag" data-rv-visual>
     <figure class="rag-shot">
       ${art.tape("tape-beige")}
-      <img src="${esc(p.screenshot)}" alt="Screenshot of the real app answering a question with numbered citations" loading="lazy" decoding="async" width="1280" height="652">
+      <img src="${esc(p.screenshot)}" alt="Screenshot of the live app answering a question with highlighted, numbered citations" loading="lazy" decoding="async" width="1280" height="800">
       <figcaption class="hand">the real thing</figcaption>
     </figure>
     <div class="chat" data-chat aria-label="Replay of a real question and its cited answer">
@@ -199,7 +200,7 @@ function visualRag(p) {
       <p class="chat-q"><span class="chat-q-text" data-chat-q data-text="${esc(c.question)}">${esc(c.question)}</span><span class="caret" aria-hidden="true"></span></p>
       <div class="chat-a" data-chat-a>
         <p>${rich(c.answer)}</p>
-        <p class="chat-src"><span class="src-chip">[1]</span><span class="src-file">${esc(c.source.file)}</span><span class="src-page">${esc(c.source.page)}</span></p>
+        <p class="chat-src"><span class="src-page"><small>page</small><b>${esc(c.source.page)}</b></span><span class="src-body"><span class="src-file"><span class="cite">${esc(String(c.source.n))}</span> ${esc(c.source.file)}</span><span class="src-rel">relevance ${esc(c.source.relevance)}</span></span></p>
       </div>
     </div>
     <ol class="pipeline" aria-label="How an answer is made">${p.pipeline.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
@@ -216,8 +217,9 @@ function visualFit(p) {
       <div class="cam-hud" aria-hidden="true"><span class="hud-k">SQUAT</span><span class="hud-reps"><span class="hud-n" data-reps>07</span> REPS</span></div>
       <span class="cam-corner tl" aria-hidden="true"></span><span class="cam-corner tr" aria-hidden="true"></span><span class="cam-corner bl" aria-hidden="true"></span><span class="cam-corner br" aria-hidden="true"></span>
     </div>
-    <ul class="ex-list" aria-label="Exercises it counts">${p.exercises.map((e, i) => `<li${i === 0 ? ' class="on"' : ""}>${esc(e)}</li>`).join("")}</ul>
+    ${p.screenshot ? "" : `<ul class="ex-list" aria-label="Exercises it counts">${p.exercises.map((e, i) => `<li${i === 0 ? ' class="on"' : ""}>${esc(e)}</li>`).join("")}</ul>`}
     <p class="stamp-rect stamp-team">TEAM PROJECT<br><span>5 PEOPLE</span></p>
+    ${p.screenshot ? `<figure class="fit-shot">${art.tape("tape-black")}<img src="${esc(p.screenshot)}" alt="The live FitVision app: pick an exercise, sets and reps, then start the workout" loading="lazy" decoding="async" width="1120" height="420"><figcaption class="hand">the live app</figcaption></figure>` : ""}
     <p class="taped-note hand">${art.tape("tape-beige")}${p.myPart.map(esc).join("<br>")}</p>
   </div>`;
 }
@@ -425,6 +427,12 @@ function hackathonSlide() {
 }
 
 // ── toolbox ───────────────────────────────────────────────
+// A small ink logo in front of each skill (src/icons.mjs), or an empty slot when there's no mark for it.
+const skillMark = (label) => {
+  const d = iconPaths[skillIcon[label]];
+  return d ? `<svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${esc(d)}"/></svg>` : `<span class="sk-ico sk-dot" aria-hidden="true"></span>`;
+};
+
 function toolboxSlide() {
   const cert = C.certifications;
   return `
@@ -439,7 +447,7 @@ function toolboxSlide() {
       .map(
         (s, i) => `<div class="index-card ic-${i + 1}" data-rv-pop>
       <p class="ic-k">${esc(s.group)}</p>
-      <ul>${s.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <ul>${s.items.map((x) => `<li>${skillMark(x)}<span>${esc(x)}</span></li>`).join("")}</ul>
       ${s.group === "Game dev" ? `<p class="ic-foot">${ext(C.firstProject.repo, `${esc(C.firstProject.note)} <span aria-hidden="true">↗</span>`, "u-link hand")}</p>` : ""}
     </div>`
       )

@@ -356,6 +356,20 @@ export default {
   // Any field set to null (or left out) is hidden, never faked.
   hackathons: [
     {
+      name: "India Runs on Voice",
+      kind: "Hackathon",
+      organizer: "Scaler × Wispr Flow",
+      date: "2026-12",
+      format: "3 rounds · grand finale on 13 Dec 2026",
+      achievement: null, // participation certificate
+      problem: null, // official problem statement not on file yet
+      project: null, // entry not confirmed yet
+      result: "Took part in the Grand Finale (certificate of participation).",
+      link: null,
+      repo: null,
+      certificate: "/certificates/india-runs-on-voice-2026.pdf",
+    },
+    {
       name: "Unity Game Jam 2026",
       kind: "Game jam",
       organizer: "Unity",
@@ -369,6 +383,23 @@ export default {
       link: "https://itch.io/jam/official-unity-game-jam-2026",
       entry: "https://hyperiso.itch.io/lucky-dice",
       repo: null,
+    },
+    {
+      name: "micro1 Eval Hackathon 2026",
+      kind: "Hackathon",
+      organizer: "micro1, on HackerRank",
+      date: "2026-11",
+      format: "Online · 30 Oct – 9 Nov 2026",
+      achievement: null, // participation certificate
+      // From the official participant's guide ("Find What AI Can't Do Yet"), kept in the repo's `submission` tag.
+      problem: "Find a real limitation of frontier AI models in a field you know well, and turn it into a rigorous, reproducible eval: clear tasks, reference answers, and a grader that judges reliably.",
+      project: "Automata-Synth-Eval: can LLMs, reasoning without tools, build, determinize and minimize finite automata, regular expressions and grammars? 8 tasks, graded by exact formal-language algorithms with no LLM judge. Across 5 model settings, 54 of 120 trials were exactly right. I designed the tasks and checked every reference answer; Claude Code was my pair programmer for the code.",
+      stack: ["Python", "pytest"],
+      result: "Took part (certificate of participation).",
+      link: null,
+      video: "https://youtu.be/uoQBka6VnOU",
+      repo: "https://github.com/not-Lucifer/microeval1Hackathon",
+      certificate: "/certificates/micro1-eval-hackathon-2026.webp",
     },
     {
       name: "HackerRank Orchestrate",

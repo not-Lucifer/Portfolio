@@ -404,7 +404,13 @@ function hackathonSlide() {
       ["Result", h.result],
       ["Organizer", [h.organizer, h.format].filter(Boolean).join(" · ") || null],
     ].filter(([, v]) => v);
-    const links = [h.link && ext(h.link, `EVENT PAGE <span aria-hidden="true">↗</span>`, "u-link"), h.entry && ext(h.entry, `PLAY THE ENTRY <span aria-hidden="true">↗</span>`, "u-link"), h.repo && ext(h.repo, `CODE ON GITHUB <span aria-hidden="true">↗</span>`, "u-link")].filter(Boolean).join("");
+    const links = [
+      h.link && ext(h.link, `EVENT PAGE <span aria-hidden="true">↗</span>`, "u-link"),
+      h.entry && ext(h.entry, `PLAY THE ENTRY <span aria-hidden="true">↗</span>`, "u-link"),
+      h.video && ext(h.video, `VIDEO WALKTHROUGH <span aria-hidden="true">↗</span>`, "u-link"),
+      h.repo && ext(h.repo, `CODE ON GITHUB <span aria-hidden="true">↗</span>`, "u-link"),
+      h.certificate && ext(h.certificate, `CERTIFICATE <span aria-hidden="true">↗</span>`, "u-link"),
+    ].filter(Boolean).join("");
     return `
   <dialog class="hk-dialog" id="hk-${i}" aria-labelledby="hk-${i}-t">
     <form method="dialog"><button class="hk-close" aria-label="Close">CLOSE ✕</button></form>
